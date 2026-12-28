@@ -2,17 +2,19 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="محول عملات عربي مع أسعار العملات والذهب والمعادن والنفط." />
 <title>محول العملات</title>
 <style>
-  body { font-family: Arial, sans-serif; background: #f2f2f2; direction: rtl; text-align: center; margin: 0; padding: 0; }
-  .container { background: #fff; border-radius: 10px; padding: 20px; margin: 30px auto; max-width: 600px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
-  input, select, button { width: 100%; margin: 10px 0; padding: 8px; border-radius: 5px; border: 1px solid #ccc; font-size: 16px; box-sizing: border-box; }
-  button { background: #4CAF50; color: #fff; border: none; cursor: pointer; font-size: 18px; }
+  body { font-family: Arial, sans-serif; background: #f3e9d7; direction: rtl; text-align: center; margin: 0; padding: 0; }
+  .container { background: #fdf3df; border-radius: 10px; padding: 20px; margin: 30px auto; max-width: 600px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+  input, select, button { width: 100%; margin: 10px 0; padding: 8px; border-radius: 5px; border: 1px solid #c9b896; font-size: 16px; background: #fdf8ec; color: #2b2118; box-sizing: border-box; }
+  button { background: #2e7d32; color: #fdf6ec; border: none; cursor: pointer; font-size: 18px; }
   button:hover { background: #45a049; }
   #result { margin-top: 20px; font-size: 20px; color: #222; text-align: left; direction: ltr; padding-left: 10px; }
   table { width: 100%; border-collapse: collapse; margin-top: 30px; text-align: center; }
   th, td { border: 1px solid #ccc; padding: 8px; }
-  th { background: #eee; }
+  th { background: #eadfc8; }
   h3 { margin-top: 30px; margin-bottom: 10px; }
   .currency-name { font-weight: normal; font-size: 14px; color: #555; }
   #oilPrice { margin-top: 20px; font-size: 18px; color: #333; font-weight: bold; }
@@ -22,16 +24,21 @@
   .gold-21 { color: #c9b037; }
   .gold-18 { color: #b4a76c; }
   .currency-code { font-weight: bold; }
+  label { display: block; text-align: right; font-weight: bold; margin-top: 12px; }
+  input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
 </style>
 </head>
 <body>
 <div class="container">
   <h1>محول العملات</h1>
-  <input type="number" id="amount" placeholder="أدخل المبلغ" />
+  <label for="amount">المبلغ</label>
+  <input type="number" id="amount" min="0" step="any" inputmode="decimal" placeholder="أدخل المبلغ" />
+  <label for="from">من عملة</label>
   <select id="from"></select>
+  <label for="to">إلى عملة</label>
   <select id="to"></select>
   <button onclick="convert()">تحويل</button>
-  <div id="result"></div>
+  <div id="result" aria-live="polite"></div>
 
   <h3>أسعار العملات مقابل الدولار الأمريكي والجنيه المصري</h3>
   <table id="ratesTable">
