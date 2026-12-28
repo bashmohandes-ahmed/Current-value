@@ -196,12 +196,12 @@ function convert(){
   const from = document.getElementById("from").value;
   const to = document.getElementById("to").value;
   const amount = parseFloat(document.getElementById("amount").value);
-  if(isNaN(amount) || amount <= 0){
+  if(!Number.isFinite(amount) || amount <= 0){
     alert("من فضلك أدخل مبلغ صالح للتحويل.");
     return;
   }
 
-  if(!rates[from] || !rates[to]){
+  if(!Number.isFinite(rates[from]) || !Number.isFinite(rates[to]) || rates[from] <= 0){
     alert("بيانات العملة غير متوفرة حالياً.");
     return;
   }
