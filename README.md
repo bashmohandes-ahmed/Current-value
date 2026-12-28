@@ -18,6 +18,16 @@ python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
+
+## Validation
+
+```bash
+python3 tests/validate.py
+```
+
+Checks the page structure, accessibility hooks and colour palette of
+`index.html` (no blue or white backgrounds) and fails on insecure links.
+
 ## Author
 
 **Ahmed Farag** — Computer & Telecommunication Engineering student, Mansoura National University.
